@@ -1,0 +1,22 @@
+# Build terjadi DI DALAM image dari root monorepo: `docker build -f apps/web/Dockerfile .`
+# JANGAN tambahkan ke daftar ini: tsconfig*.json, public/, deploy/, packages/.
+
+.git
+.vscode
+.idea
+.claude
+knowledge
+
+**/node_modules
+**/dist
+.npm
+**/*.tsbuildinfo
+
+scripts
+eslint.config.js
+**/*.md
+**/.env*
+!**/.env.example
+
+**/Dockerfile
+.dockerignore

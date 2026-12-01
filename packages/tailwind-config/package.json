@@ -1,6 +1,13 @@
 {
   "name": "@siger/tailwind-config",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
-  "main": "tailwind.config.js"
+  "description": "Token warna, tema terang dan gelap, serta lapis dasar Tailwind v4 untuk seluruh aplikasi Siger Education.",
+  "exports": {
+    "./theme.css": "./theme.css",
+    "./tokens.css": "./tokens.css"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  }
 }

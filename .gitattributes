@@ -1,0 +1,21 @@
+# package-lock.json = artefak yang DIHASILKAN, bukan sumber yang ditulis tangan.
+#
+# `merge=binary` BUKAN untuk menghilangkan konflik — konflik lockfile tak bisa diselesaikan
+# otomatis dengan aman. Gunanya justru sebaliknya: MENCEGAH git menggabungkan dua sisi baris
+# per baris. Penggabungan teks pada lockfile sering "berhasil" tanpa konflik namun menghasilkan
+# pohon dependensi yang tak konsisten — integrity hash milik satu versi menempel pada versi lain.
+# Itu kegagalan paling mahal: tak terlihat di review, baru meledak di CI atau di produksi.
+# Dengan binary, git BERHENTI dan meminta manusia memutuskan.
+#
+# Cara menyelesaikannya (aman, 10 detik):
+#   git checkout --theirs package-lock.json   # atau --ours; mana pun tak penting
+#   npm install                                # regenerasi dari package.json yang sudah dimerge
+#   git add package-lock.json
+#
+# `-diff` + `linguist-generated=true` membuatnya terlipat di review GitLab, jadi diff 547 KB
+# tak lagi menenggelamkan perubahan yang benar-benar perlu dibaca.
+package-lock.json -diff merge=binary linguist-generated=true
+
+# Berkas gembok lain (kalau suatu saat pindah manajer paket) diperlakukan sama.
+yarn.lock -diff merge=binary linguist-generated=true
+pnpm-lock.yaml -diff merge=binary linguist-generated=true

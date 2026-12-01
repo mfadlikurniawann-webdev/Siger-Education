@@ -1,6 +1,7 @@
 {
   "name": "siger-education-monorepo",
   "private": true,
+  "type": "module",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -8,12 +9,29 @@
   "scripts": {
     "dev": "npm run dev --workspace=web",
     "build": "npm run build --workspace=web",
-    "start": "npm run start --workspace=web",
-    "export": "npm run build --workspace=web"
+    "preview": "npm run preview --workspace=web",
+    "typecheck": "npm run typecheck --workspace=web",
+    "lint": "eslint . --max-warnings 0 && node scripts/check-colors.mjs && node scripts/check-prose.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "gates": "npm run typecheck && npm run lint && npm run format:check && npm run build"
   },
-  "dependencies": {
-    "autoprefixer": "^10.5.0",
-    "postcss": "^8.5.14",
-    "tailwindcss": "^3.4.19"
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "eslint": "^9.20.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-import-resolver-typescript": "^3.7.0",
+    "eslint-plugin-boundaries": "^5.0.1",
+    "eslint-plugin-check-file": "^3.3.1",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^15.15.0",
+    "prettier": "^3.5.0",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "typescript-eslint": "^8.24.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

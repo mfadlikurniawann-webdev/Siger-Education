@@ -1,16 +1,18 @@
-# React + Vite
+# Siger Education
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Situs konsultan studi luar negeri Siger Education, Bandar Lampung. Monorepo npm workspaces.
 
-Currently, two official plugins are available:
+| Workspace                  | Isi                                               |
+| -------------------------- | ------------------------------------------------- |
+| `apps/web`                 | Situs publik, Vite + React 19 + TypeScript        |
+| `packages/ui`              | `@siger/ui`, kit tampilan bersama                 |
+| `packages/tailwind-config` | `@siger/tailwind-config`, token dan tema Tailwind |
+| `knowledge/`               | Fakta dan keputusan konten (bukan workspace npm)  |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev     # http://127.0.0.1:5181
+npm run gates   # typecheck, lint, format, build
+```
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Aturan kerja lengkap ada di `CLAUDE.md`.

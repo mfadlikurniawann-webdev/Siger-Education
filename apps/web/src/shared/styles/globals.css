@@ -1,0 +1,5 @@
+@import 'tailwindcss';
+@import '@siger/tailwind-config/theme.css';
+
+/* Kelas di kit bersama juga harus dipindai, sebab ia tinggal di luar folder aplikasi. */
+@source '../../../../../packages/ui/src';

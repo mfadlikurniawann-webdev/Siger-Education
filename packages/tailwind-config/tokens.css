@@ -1,0 +1,112 @@
+/* Nilai diambil dari logo Siger: oranye matahari di kiri, indigo tua di kanan. Tema terang bawaan, gelap lewat .dark. */
+:root {
+  /* Brand. `brand` untuk teks aksen (lolos kontras AA di latar terang), `brand-mark` oranye logo
+     untuk hiasan dan garis, `brand-fill` untuk isi padat bertulisan putih. */
+  --brand: #c2441a;
+  --brand-hover: #a93a15;
+  --brand-strong: #1f1458;
+  --brand-tint: #fff5ef;
+  --brand-soft: #ffe3d4;
+  --brand-mark: #f15a29;
+  --brand-fill: #cc4318;
+  --brand-fill-hover: #b23a14;
+
+  /* Permukaan dan teks: putih hangat dan tinta indigo, bukan abu netral. */
+  --canvas: #fbfaf8;
+  --surface: #ffffff;
+  --surface-subtle: #f5f3f0;
+  --surface-sunken: #e9e6e1;
+  --surface-glass: rgba(251, 250, 248, 0.84);
+  --surface-glass-edge: rgba(246, 244, 250, 0.66);
+  --surface-nested: rgba(255, 255, 255, 0.58);
+  --text: #15112b;
+  --text-secondary: #4f4a63;
+  --text-muted: #6e6984;
+  --title: #1f1458;
+  --title-muted: #8c86ae;
+  --border-c: #e8e5ee;
+  --border-strong: #d4d0de;
+
+  /* Di atas foto */
+  --on-media: #ffffff;
+  --on-media-muted: rgba(255, 255, 255, 0.66);
+  /* Kata sorotan judul hero di atas foto: oranye lembut yang terbaca di kedua tema. */
+  --on-media-accent: #ffb08a;
+  /* Bayangan di atas foto bernada indigo logo, bukan hitam netral. */
+  --scrim-rgb: 24, 16, 62;
+  --media-tint: rgba(70, 50, 160, 0.1);
+  --media-tint-blend: soft-light;
+  --scrim: rgba(21, 17, 43, 0.72);
+
+  --danger: #c5392f;
+  --channel-whatsapp: #25d366;
+  --logo-tile: #ffffff;
+  --canvas-rgb: 251, 250, 248;
+
+  /* Bayangan indigo tua lembut. */
+  --elevation-1: 0 1px 2px rgba(31, 20, 88, 0.04), 0 2px 6px rgba(31, 20, 88, 0.04);
+  --elevation-2: 0 1px 2px rgba(31, 20, 88, 0.04), 0 8px 20px -4px rgba(31, 20, 88, 0.07);
+  --elevation-3: 0 2px 4px rgba(31, 20, 88, 0.05), 0 16px 32px -8px rgba(31, 20, 88, 0.1);
+  --elevation-glass: 0 6px 20px -6px rgba(31, 20, 88, 0.08);
+  --elevation-media:
+    0 30px 60px -20px rgba(31, 20, 88, 0.38), 0 12px 24px -12px rgba(31, 20, 88, 0.22);
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-rise: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-slide: cubic-bezier(0.45, 0, 0.15, 1);
+  --ease-pop: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-env='staging'] {
+  --brand: #7c3aed;
+  --brand-hover: #6d28d9;
+  --brand-fill: #7c3aed;
+  --brand-fill-hover: #6d28d9;
+}
+
+/* Tema gelap: malam indigo, oranye diredam supaya tidak menyala. */
+.dark {
+  color-scheme: dark;
+
+  --brand: #ff9a6e;
+  --brand-hover: #ffb38f;
+  --brand-strong: #0b0820;
+  --brand-tint: #1e1838;
+  --brand-soft: #3a2a55;
+  --brand-mark: #f26a3c;
+  --brand-fill: #c94a1d;
+  --brand-fill-hover: #d9571f;
+
+  --canvas: #0d0b1c;
+  --surface: #15122a;
+  --surface-subtle: #110f23;
+  --surface-sunken: #1e1a36;
+  --surface-glass: rgba(24, 20, 46, 0.74);
+  --surface-glass-edge: rgba(34, 28, 62, 0.62);
+  --surface-nested: rgba(255, 255, 255, 0.06);
+  --text: #f1eff8;
+  --text-secondary: #bdb8d0;
+  --text-muted: #8e89a6;
+  --title: #f4f1ff;
+  --title-muted: #9c95c4;
+  --border-c: #262140;
+  --border-strong: #332d52;
+
+  --danger: #f2766c;
+
+  --scrim-rgb: 9, 6, 26;
+  --media-tint: rgba(90, 70, 170, 0.3);
+  --media-tint-blend: multiply;
+  --canvas-rgb: 13, 11, 28;
+
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --elevation-2: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -4px rgba(0, 0, 0, 0.4);
+  --elevation-3: 0 2px 4px rgba(0, 0, 0, 0.3), 0 16px 32px -8px rgba(0, 0, 0, 0.5);
+  --elevation-glass: 0 6px 20px -6px rgba(0, 0, 0, 0.45);
+  --elevation-media: 0 30px 60px -20px rgba(0, 0, 0, 0.6), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+}

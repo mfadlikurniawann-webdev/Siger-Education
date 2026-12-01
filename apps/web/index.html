@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id" data-env="%VITE_APP_ENV%">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f1458" />
+    <meta
+      name="description"
+      content="Siger Education mendampingi pelajar Lampung kuliah ke luar negeri, dari memilih kampus, persiapan IELTS dan TOEFL, sampai visa pelajar."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Siger Education" />
+    <meta
+      property="og:description"
+      content="Konsultan studi luar negeri dari Bandar Lampung: kampus, bahasa, beasiswa, dan visa."
+    />
+    <meta property="og:image" content="/images/photos/graduation-caps.webp" />
+    <link rel="icon" type="image/png" href="/images/brand/logo.png" />
+    <link rel="apple-touch-icon" href="/images/brand/logo.png" />
+    <title>Siger Education</title>
+    <script>
+      var envAttr = document.documentElement.getAttribute('data-env')
+      if (!envAttr || envAttr.charAt(0) === '%') {
+        document.documentElement.setAttribute('data-env', 'dev')
+      }
+      // Tema dipasang sebelum paint pertama supaya mode gelap tidak berkedip terang.
+      try {
+        if (localStorage.getItem('siger-theme') === 'dark') {
+          document.documentElement.classList.add('dark')
+          document.documentElement.style.backgroundColor = '#0d0b1c'
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>

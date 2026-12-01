@@ -1,0 +1,229 @@
+/* Lapis tema bersama: dipasang aplikasi setelah `@import 'tailwindcss'`. */
+@import './tokens.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-mark: var(--brand-mark);
+  --color-brand-fill: var(--brand-fill);
+  --color-brand-fill-hover: var(--brand-fill-hover);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--text);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-title: var(--title);
+  --color-title-muted: var(--title-muted);
+  --color-line: var(--border-c);
+  --color-line-strong: var(--border-strong);
+  --color-on-media: var(--on-media);
+  --color-on-media-muted: var(--on-media-muted);
+  --color-on-media-accent: var(--on-media-accent);
+  --color-scrim: var(--scrim);
+  --color-danger: var(--danger);
+  --color-whatsapp: var(--channel-whatsapp);
+  --color-logo-tile: var(--logo-tile);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-e1: var(--elevation-1);
+  --shadow-e2: var(--elevation-2);
+  --shadow-e3: var(--elevation-3);
+  --shadow-glass: var(--elevation-glass);
+  --shadow-media: var(--elevation-media);
+
+  --ease-out-soft: var(--ease-out);
+  --ease-rise: var(--ease-rise);
+  --ease-slide: var(--ease-slide);
+  --ease-pop: var(--ease-pop);
+
+  --animate-float: float 7s ease-in-out infinite;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--brand-strong);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img {
+    user-select: none;
+  }
+}
+
+/* Lenis mengambil alih roda tetikus; kelas di bawah ini yang ia butuhkan supaya scroll asli tetap jalan. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Topeng untuk judul yang naik per kata; geraknya diatur Motion di kit reveal. */
+.word-mask {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Kilau judul hero: salinan kata di ::after diisi pita cahaya yang menyapu kata demi kata. */
+.title-shine {
+  position: relative;
+}
+
+.title-shine::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: transparent;
+  background-image: linear-gradient(
+    100deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.95) 50%,
+    transparent 60%
+  );
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
+  animation: title-shine 6s var(--ease-out) infinite;
+  animation-delay: calc(2.6s + var(--i, 0) * 80ms);
+}
+
+@keyframes title-shine {
+  0% {
+    background-position: 120% 0;
+  }
+  22%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* Lapis warna di atas foto, nilainya per tema di tokens.css. */
+.media-tint {
+  background: var(--media-tint);
+  mix-blend-mode: var(--media-tint-blend);
+}
+
+/* Panel kaca di atas foto: gradasi kaca beku ke tepi yang lebih tembus, garis cahaya tipis di atas. */
+.glass-panel {
+  background: linear-gradient(160deg, var(--surface-glass) 40%, var(--surface-glass-edge) 100%);
+  backdrop-filter: blur(28px) saturate(1.3);
+  -webkit-backdrop-filter: blur(28px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    var(--elevation-3);
+}
+
+/* Kartu yang terbang keluar tidak boleh memunculkan gulir horizontal; clip supaya sticky tetap jalan. */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Ponsel: ukuran berbasis rem diperkecil serentak supaya proporsinya sama dengan desktop. */
+@media (max-width: 639px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 379px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
