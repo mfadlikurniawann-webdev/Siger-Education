@@ -16,7 +16,8 @@ const ID = {
   SCHOLARSHIP: {
     lead: 'Beasiswa',
     muted: 'yang bisa dikejar',
-    description: 'Kami bantu menyiapkan berkas untuk beasiswa pemerintah dan beasiswa kampus.',
+    description:
+      'Kami bantu menyiapkan berkas untuk beasiswa pemerintah RI, negara tujuan, kampus, dan swasta.',
   },
   CTA: {
     lead: 'Masih menimbang',
@@ -44,7 +45,8 @@ const EN: DestinationsCopy = {
   SCHOLARSHIP: {
     lead: 'Scholarships',
     muted: 'worth pursuing',
-    description: 'We help prepare documents for government and campus scholarships.',
+    description:
+      'We help prepare documents for government, host country, university merit, and corporate scholarships.',
   },
   CTA: {
     lead: 'Still weighing',

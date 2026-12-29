@@ -1,3 +1,4 @@
+import { MapPin } from 'lucide-react'
 import { PageHero } from '@siger/ui/kit/page-hero'
 import { LinkButton } from '@siger/ui/kit/link-button'
 import { Container, Section } from '@siger/ui/kit/section'
@@ -30,6 +31,12 @@ export function HomePage() {
         image="/images/photos/graduation-caps.webp"
         imageAlt={HERO.imageAlt}
         imagePosition="center 35%"
+        above={
+          <span className="inline-flex items-center gap-2 rounded-full border border-on-media/20 bg-[rgba(var(--scrim-rgb),0.42)] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-on-media backdrop-blur-md">
+            <MapPin aria-hidden="true" className="size-3.5 text-on-media-accent" />
+            {HERO.badge}
+          </span>
+        }
         title={HERO.title}
         description={HERO.description}
         actions={

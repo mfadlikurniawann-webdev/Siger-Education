@@ -38,7 +38,7 @@ export function CenteredSteps({ steps }: { steps: readonly Step[] }) {
           delay={200 + i * 160}
           className="relative flex flex-col items-center gap-4 text-center"
         >
-          <span className="relative z-10 grid size-11 place-items-center rounded-sm border border-line bg-surface text-lg font-semibold text-brand tabular-nums shadow-e1">
+          <span className="relative z-10 grid size-12 place-items-center rounded-md border border-brand-soft bg-surface text-lg font-bold text-brand tabular-nums shadow-e1 ring-4 ring-brand-tint">
             {String(i + 1).padStart(2, '0')}
           </span>
           <h3 className="mt-2 text-2xl font-semibold tracking-tight text-ink">{step.title}</h3>

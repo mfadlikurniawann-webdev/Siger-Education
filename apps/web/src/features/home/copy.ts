@@ -2,6 +2,7 @@ import { useT } from '@siger/ui/i18n/prefs'
 
 const ID = {
   HERO: {
+    badge: 'Konsultan Pendidikan Luar Negeri, Bandar Lampung',
     title: 'Siap kuliah\n*ke luar negeri?*',
     description:
       'Bimbingan intensif dari persiapan bahasa sampai diterima di universitas terbaik dunia. Kami bantu wujudkan rencana studi Anda.',
@@ -10,7 +11,8 @@ const ID = {
   SCHOLARSHIP: {
     lead: 'Program beasiswa',
     muted: 'yang kami dampingi',
-    description: 'Dari beasiswa pemerintah Indonesia sampai beasiswa negara tujuan.',
+    description:
+      'Mulai dari beasiswa pemerintah RI, negara tujuan, universitas, sampai swasta dan yayasan.',
   },
   ABOUT: {
     lead: 'Pintu gerbang Anda',
@@ -52,6 +54,7 @@ type HomeCopy = typeof ID
 
 const EN: HomeCopy = {
   HERO: {
+    badge: 'Study Abroad Consultancy, Bandar Lampung',
     title: 'Ready to study\n*abroad?*',
     description:
       'Intensive guidance from language preparation to getting into the best universities in the world. We help you make your study plan happen.',
@@ -60,7 +63,8 @@ const EN: HomeCopy = {
   SCHOLARSHIP: {
     lead: 'Scholarship programs',
     muted: 'we guide you through',
-    description: 'From Indonesian government scholarships to those of your destination country.',
+    description:
+      'From Indonesian government and host country awards to university merit and corporate schemes.',
   },
   ABOUT: {
     lead: 'Your gateway',

@@ -1,5 +1,15 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Star } from 'lucide-react'
+import {
+  ArrowRight,
+  Award,
+  Briefcase,
+  Compass,
+  GraduationCap,
+  Languages,
+  Plane,
+  Star,
+  type LucideIcon,
+} from 'lucide-react'
 import { Container, Section } from '@siger/ui/kit/section'
 import { SectionTitle } from '@siger/ui/kit/section-title'
 import { Reveal } from '@siger/ui/kit/reveal'
@@ -12,26 +22,38 @@ import { cn, formatNumber } from '@siger/ui/lib/utils'
 import { useCompany } from '@/services/company'
 import { usePrograms } from '@/services/programs'
 import { useDestinations } from '@/services/destinations'
-import { useScholarships } from '@/services/scholarships'
+import { useScholarships, useScholarshipCategories } from '@/services/scholarships'
 import { DestinationCard } from '@/shared/kit/destination-card'
+import { ScholarshipTypes } from '@/shared/kit/scholarship-types'
 import { useUi } from '@/shared/i18n/ui'
 import { useCopy } from '../copy'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-/** Program beasiswa sebagai wordmark yang mengalir, pengganti logo lama yang tautannya rusak. */
+const PROGRAM_ICONS: Record<string, LucideIcon> = {
+  konsultasi: Compass,
+  pendaftaran: GraduationCap,
+  visa: Plane,
+  bahasa: Languages,
+  beasiswa: Award,
+  karir: Briefcase,
+}
+
+/** Program beasiswa dengan ikon emblem dan kategori skema beasiswa yang didampingi Siger. */
 export function ScholarshipSection() {
   const { SCHOLARSHIP } = useCopy()
   const items = useScholarships()
+  const categories = useScholarshipCategories()
   return (
     <Section spacing="compact" className="border-b border-line pt-14 lg:pt-20">
-      <Container className="mb-8">
+      <Container className="mb-8 flex flex-col gap-8">
         <SectionTitle
           lead={SCHOLARSHIP.lead}
           muted={SCHOLARSHIP.muted}
           description={SCHOLARSHIP.description}
           size="md"
         />
+        <ScholarshipTypes items={categories} />
       </Container>
       <LogoWall items={items} />
     </Section>
@@ -116,15 +138,29 @@ function ProgramCard({
   summary: string
   more: string
 }) {
+  const Icon = PROGRAM_ICONS[id] ?? Compass
   return (
     <TiltCard strength={5} className="rounded-lg">
       <Link
         to={`/layanan#${id}`}
-        className="group flex h-full flex-col gap-6 rounded-lg border border-line bg-surface p-7 shadow-e1 transition-[border-color,box-shadow] duration-500 hover:border-brand/40 hover:shadow-e3"
+        className="group relative flex h-full flex-col gap-6 overflow-hidden rounded-lg border border-line bg-surface p-7 shadow-e1 transition-[border-color,box-shadow] duration-500 hover:border-brand/40 hover:shadow-e3"
       >
-        <span className="text-sm font-semibold text-brand tabular-nums">{pad(index + 1)}</span>
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-brand-mark transition-transform duration-500 ease-out-soft group-hover:scale-x-100"
+        />
+        <div className="flex items-center justify-between gap-3">
+          <span className="inline-flex h-8 items-center rounded-full border border-line bg-surface-subtle px-3 text-xs font-semibold text-brand tabular-nums">
+            {pad(index + 1)}
+          </span>
+          <span className="grid size-10 place-items-center rounded-md border border-brand-soft bg-brand-tint text-brand-mark transition-[background-color,color,transform] duration-400 group-hover:scale-105 group-hover:border-brand-fill group-hover:bg-brand-fill group-hover:text-on-media">
+            <Icon aria-hidden="true" className="size-5" />
+          </span>
+        </div>
         <div className="flex flex-1 flex-col gap-3">
-          <h3 className="text-xl font-semibold tracking-tight text-title">{title}</h3>
+          <h3 className="text-xl font-semibold tracking-tight text-title transition-colors duration-300 group-hover:text-brand">
+            {title}
+          </h3>
           <p className="text-sm leading-relaxed text-ink-secondary">{summary}</p>
         </div>
         <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors group-hover:text-brand">

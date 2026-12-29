@@ -1,3 +1,4 @@
+import { Star } from 'lucide-react'
 import { Reveal } from '@siger/ui/kit/reveal'
 import { TiltCard } from '@siger/ui/kit/tilt-card'
 import { Rail } from '@siger/ui/kit/rail'
@@ -14,17 +15,21 @@ const initials = (name: string) =>
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
     <TiltCard strength={5} className="rounded-lg">
-      <figure className="flex h-full flex-col justify-between gap-8 rounded-lg border border-line bg-surface p-7 shadow-e1 sm:p-8">
-        <blockquote className="text-base leading-relaxed text-ink md:text-lg">
-          <span aria-hidden="true" className="mb-3 block text-5xl leading-none text-brand-mark">
-            “
-          </span>
-          {item.quote}
-        </blockquote>
+      <figure className="flex h-full flex-col justify-between gap-8 rounded-lg border border-line bg-surface p-7 shadow-e1 transition-[border-color,box-shadow] duration-500 hover:border-brand/35 hover:shadow-e3 sm:p-8">
+        <div className="flex flex-col gap-4">
+          <div aria-hidden="true" className="flex items-center gap-1 text-brand-mark">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="size-4 fill-current" />
+            ))}
+          </div>
+          <blockquote className="text-base leading-relaxed text-ink md:text-lg">
+            “{item.quote}”
+          </blockquote>
+        </div>
         <figcaption className="flex items-center gap-3.5 border-t border-line pt-5">
           <span
             aria-hidden="true"
-            className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-strong text-sm font-bold text-on-media"
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-strong text-sm font-bold text-on-media ring-2 ring-brand-soft"
           >
             {initials(item.name)}
           </span>
